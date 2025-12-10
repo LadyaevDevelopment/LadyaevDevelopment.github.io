@@ -1,6 +1,6 @@
 {
-  "name": "Propositional Calculus Prover",
-  "short_name": "ProofCalc",
+  "name": "Proof me",
+  "short_name": "ProofMe",
   "description": "Автоматическое доказательство булевых выражений методами резолюций и Ван Хао",
   "start_url": "/",
   "display": "standalone",
