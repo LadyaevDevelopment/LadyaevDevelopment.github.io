@@ -1,12 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="./favicon.ico">
-    <title>GeometryCat</title>
-<script defer src="bundle.js"></script></head>
+    <meta name="description" content="Автоматическое доказательство булевых выражений методами резолюций и Ван Хао">
+    <meta name="theme-color" content="#2196F3">
+    <title>Propositional Calculus Prover</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
 <body>
-    <canvas id="gameCanvas"></canvas>
+    <div class="container">
+        <header>
+            <h1>Автоматическое доказательство булевых выражений</h1>
+            <p class="subtitle">Методы резолюций и Ван Хао</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="formula-input">Введите булево выражение:</label>
+                    <input
+                        type="text"
+                        id="formula-input"
+                        placeholder="Например: (A -> B) -> ((B -> C) -> (A -> C))"
+                        autocomplete="off"
+                    >
+
+                    <!-- Virtual keyboard for operators -->
+                    <div class="virtual-keyboard">
+                        <div class="keyboard-row">
+                            <button class="key-btn operator-btn" data-value="(">(</button>
+                            <button class="key-btn operator-btn" data-value=")">)</button>
+                            <button class="key-btn operator-btn" data-value=" -> ">→</button>
+                            <button class="key-btn operator-btn" data-value="not(">¬</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="key-btn operator-btn" data-value=" and ">∧</button>
+                            <button class="key-btn operator-btn" data-value=" or ">∨</button>
+                            <button class="key-btn operator-btn backspace-btn" data-value="backspace">⌫</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="prove-resolution" class="btn btn-primary">
+                        Доказать методом резолюций
+                    </button>
+                    <button id="prove-vanhao" class="btn btn-primary">
+                        Доказать методом Ван Хао
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary">
+                        Очистить
+                    </button>
+                    <button id="show-rules-btn" class="btn btn-secondary">
+                        Показать правила Ван Хао
+                    </button>
+                </div>
+            </section>
+
+            <section class="output-section">
+                <div id="output" class="output-box">
+                    <p class="placeholder">Результаты доказательства появятся здесь...</p>
+                </div>
+            </section>
+
+            <section class="examples-section">
+                <h2>Примеры формул:</h2>
+                <div class="examples-grid">
+                    <button class="example-btn" data-formula="(A -> B) -> ((B -> C) -> (A -> C))">
+                        Закон силлогизма
+                    </button>
+                    <button class="example-btn" data-formula="A -> (B -> A)">
+                        Закон тавтологии
+                    </button>
+                    <button class="example-btn" data-formula="(A -> (B -> C)) -> ((A -> B) -> (A -> C))">
+                        Закон дистрибутивности импликации
+                    </button>
+                    <button class="example-btn" data-formula="A or not(A)">
+                        Закон исключенного третьего
+                    </button>
+                    <button class="example-btn" data-formula="not(A and not(A))">
+                        Закон противоречия
+                    </button>
+                    <button class="example-btn" data-formula="(A and B) -> A">
+                        Закон упрощения
+                    </button>
+                </div>
+            </section>
+
+            <section class="syntax-section">
+                <h2>Синтаксис:</h2>
+                <div class="syntax-info">
+                    <ul>
+                        <li><code>-></code> или <code>=></code> - импликация</li>
+                        <li><code>and</code>, <code>&</code>, <code>^</code>, <code>,</code> - конъюнкция</li>
+                        <li><code>or</code>, <code>|</code>, <code>v</code>, <code>;</code> - дизъюнкция</li>
+                        <li><code>not(...)</code> или <code>!</code> - отрицание</li>
+                        <li>Переменные: буквы и цифры (A, B, C, x1, x2, ...)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>PWA приложение для доказательства булевых выражений</p>
+            <p id="install-prompt" style="display: none;">
+                <button id="install-btn" class="btn btn-install">Установить приложение</button>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/boolean-expression.js"></script>
+    <script src="/js/parser.js"></script>
+    <script src="/js/resolution-prover.js"></script>
+    <script src="/js/van-hao-prover.js"></script>
+    <script src="/js/app.js"></script>
 </body>
 </html>

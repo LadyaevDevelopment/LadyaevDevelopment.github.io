@@ -1,0 +1,24 @@
+{
+  "name": "propositional-calculus-prover",
+  "version": "1.0.0",
+  "description": "PWA для автоматического доказательства булевых выражений методами резолюций и Ван Хао",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -o",
+    "dev": "http-server -p 8000 -o",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "pwa",
+    "propositional-calculus",
+    "logic",
+    "resolution",
+    "van-hao",
+    "theorem-prover"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
